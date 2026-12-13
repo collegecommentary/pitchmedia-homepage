@@ -5,18 +5,18 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>v3 preview (temp)</title>
 <style>
-  html,body{margin:0;background:#0b0b0e;font:11px/1.4 -apple-system,sans-serif;color:#7f8796}
-  .row{padding:0}
-  .lbl{height:26px;display:flex;align-items:center;padding:0 10px;letter-spacing:.12em;text-transform:uppercase;color:#5fa8e0}
+  html,body{margin:0;background:#111;overflow:hidden}
   iframe{display:block;border:0;background:#050508}
 </style>
 </head>
 <body>
-  <div class="row" id="row1"><div class="lbl">desktop 1440 &middot; hero + stats</div><iframe loading="lazy" src="./#top" width="1440" height="900"></iframe></div>
-  <div class="row" id="row2"><div class="lbl">desktop 1440 &middot; what we do</div><iframe loading="lazy" src="./#what" width="1440" height="900"></iframe></div>
-  <div class="row" id="row3"><div class="lbl">desktop 1440 &middot; why pitch</div><iframe loading="lazy" src="./#why" width="1440" height="1000"></iframe></div>
-  <div class="row" id="row4"><div class="lbl">mobile 390 &middot; hero + stats</div><iframe loading="lazy" src="./#top" width="390" height="844"></iframe></div>
-  <div class="row" id="row5"><div class="lbl">mobile 390 &middot; what we do</div><iframe loading="lazy" src="./#what" width="390" height="844"></iframe></div>
-  <div class="row" id="row6"><div class="lbl">mobile 390 &middot; why pitch</div><iframe loading="lazy" src="./#why" width="390" height="844"></iframe></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = q.get('w') || '1440', h = q.get('h') || '900', sec = q.get('s') || 'top';
+  var f = document.createElement('iframe');
+  f.width = w; f.height = h;
+  f.src = './#' + sec;
+  document.body.appendChild(f);
+</script>
 </body>
 </html>
