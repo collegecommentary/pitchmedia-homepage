@@ -405,7 +405,7 @@
   .fit__bg{position:absolute;inset:0;overflow:hidden}
   .fit__bg .b{
     position:absolute;inset:-14%;width:128%;height:128%;
-    object-fit:cover;filter:blur(34px) saturate(140%) brightness(.4);
+    object-fit:cover;filter:blur(42px) saturate(130%) brightness(.26);
     opacity:0;transition:opacity .6s ease;
   }
   .fit__bg .b.is-on{opacity:1}
@@ -1024,12 +1024,10 @@
                   <img class="b is-on" src="assets/media/sales-01.webp" alt="" aria-hidden="true" decoding="async" />
                   <img class="b" src="assets/media/sales-02.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
                   <img class="b" src="assets/media/sales-03.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                  <img class="b" src="assets/media/sales-04.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 </div>
                 <img class="fit__img is-on" src="assets/media/sales-01.webp" alt="뷰티 인기 BEST 1·2·3위 — 모두 피치미디어에서 진행한 라이브" decoding="async" />
                 <img class="fit__img" src="assets/media/sales-02.webp" alt="실시간 랭킹 화면 — 피치미디어 라이브" loading="lazy" decoding="async" />
                 <img class="fit__img" src="assets/media/sales-03.webp" alt="실시간 랭킹 화면 — 피치미디어 라이브" loading="lazy" decoding="async" />
-                <img class="fit__img" src="assets/media/sales-04.webp" alt="실시간 랭킹 화면 — 피치미디어 라이브" loading="lazy" decoding="async" />
               </div>
               <div class="visual__badge"><i></i>Scheme</div>
               <div class="fit__rank"><b>TOP 3</b> 실시간 랭킹</div>
@@ -2090,8 +2088,27 @@
       });
     }
     cycler('[data-range="stage"] .range__hero .f', 1600);
-    cycler('.fit__img', 1400);
-    cycler('.fit__bg .b', 1400);
+
+    /* fit panel: sharp frame + blurred backdrop advance together */
+    (function(){
+      var A = Array.prototype.slice.call(document.querySelectorAll('.fit__img'));
+      var B = Array.prototype.slice.call(document.querySelectorAll('.fit__bg .b'));
+      if(!A.length) return;
+      var i = 0, t = null, vis = true;
+      function paint(k){
+        A.forEach(function(e,n){ e.classList.toggle('is-on', n === k); });
+        B.forEach(function(e,n){ e.classList.toggle('is-on', n === k); });
+      }
+      paint(0);
+      if(reduce || A.length < 2) return;
+      function start(){ stop(); t = setInterval(function(){ if(!vis) return; i = (i + 1) % A.length; paint(i); }, 1400); }
+      function stop(){ if(t){ clearInterval(t); t = null; } }
+      var host = A[0].closest('.visual__item');
+      if('IntersectionObserver' in window && host){
+        new IntersectionObserver(function(en){ vis = en[0].isIntersecting; if(vis) start(); else stop(); }, {threshold:.03}).observe(host);
+      } else { start(); }
+      document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else if(vis) start(); });
+    })();
 
     /* VMD strip: 4 tiles rotate together */
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.range__tile'));
